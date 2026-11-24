@@ -1,0 +1,35 @@
+---
+title: "Introduction"
+description: "Bring-Your-Own-Cloud (BYOC) runtime governance for enterprise AI and MCP tool workflows."
+---
+
+Truly Agentic designs and delivers **Bring-Your-Own-Cloud (BYOC)** AI workflow automation with deterministic security gates enforced outside language model prompts.
+
+Instead of hosting customer invoices, ERP exports, or OAuth credentials in a shared SaaS control plane, every workflow runs inside your own AWS, GCP, or Azure subscription behind **five open-source runtime controls** and **OWASP Top 10 for Agentic AI (2026) (`ASI01`–`ASI06`)** defenses.
+
+<Note>
+  **Synthetic Lab & Pre-Audit Disclosure:** All benchmarks, CI tests, and attack-block demos in [`@trulyagentic/governance-kit`](https://github.com/trulyagentic/truly-agentic-governance-kit) (`v0.1.0`) run strictly on synthetic lab fixtures and local open-source harnesses — never on customer production environments. Truly Agentic is currently Pre-SOC 2 Type II and Pre-ISO 27001, operating with full code, SQL, and Terraform transparency under Mutual NDA.
+</Note>
+
+## Core Guarantees
+
+- **Zero customer data egress:** Runtimes deploy inside your private VPC/VNet (`AWS`, `GCP`, or `Azure`) connected to private zero-retention model endpoints (`Bedrock`, `Vertex AI`, or `Azure OpenAI`).
+- **Deterministic pre-execution choke-point:** `GovernanceGateway` validates identity, MCP tool manifests, untrusted input payloads, budget caps, policy schemas, and named individual approvals before touching downstream APIs.
+- **Fail-closed audit ledger:** Control 5 ("No Log, No Action") commits a SHA-256 hash-chained `pre_execution` record in append-only PostgreSQL before executing any tool. Log write errors trigger hard aborts.
+
+## Explore the Documentation
+
+<CardGroup cols={2}>
+  <Card title="Quickstart & Attack Demo" icon="rocket" href="/quickstart">
+    Clone Governance Kit v0.1.0, run the 14 Vitest specs, and execute the 6 live ASI01–ASI06 block scenarios.
+  </Card>
+  <Card title="BYOC Isolation Architecture" icon="shield-halved" href="/architecture/byoc-isolation">
+    Inspect how workloads isolate inside customer AWS, GCP, and Azure boundaries with customer KMS custody.
+  </Card>
+  <Card title="Five Runtime Controls" icon="list-check" href="/controls/overview">
+    Deep dive into `AgentRegistry`, `PolicyEngine`, `ApprovalGate`, Slack HMAC verification, and fail-closed logging.
+  </Card>
+  <Card title="Trust Center & Pre-SOC 2" icon="file-shield" href="https://trust.trulyagentic.io">
+    Browse CSA CAIQ-Lite, OWASP Agentic AI, and MVSP responses or download PDF compliance artifacts.
+  </Card>
+</CardGroup>

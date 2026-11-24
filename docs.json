@@ -1,0 +1,93 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Truly Agentic Docs",
+  "colors": {
+    "primary": "#2563EB",
+    "light": "#60A5FA",
+    "dark": "#1D4ED8"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Trust Center",
+        "href": "https://trust.trulyagentic.io"
+      },
+      {
+        "label": "Governance Kit",
+        "href": "https://github.com/trulyagentic/truly-agentic-governance-kit"
+      },
+      {
+        "label": "Security",
+        "href": "mailto:security@trulyagentic.io"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Request Security Package",
+      "href": "https://trulyagentic.io/trust#security-package"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "claude",
+      "chatgpt",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "navigation": {
+    "pages": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "index",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "BYOC Architecture",
+        "pages": [
+          "architecture/byoc-isolation",
+          "architecture/levels-of-agency"
+        ]
+      },
+      {
+        "group": "Runtime Controls",
+        "pages": [
+          "controls/overview",
+          "controls/owasp-agentic-ai",
+          "controls/fail-closed-ledger",
+          "controls/slack-approvals"
+        ]
+      },
+      {
+        "group": "Deployment & IaC",
+        "pages": [
+          "deploy/docker-compose",
+          "deploy/terraform-aws-gcp"
+        ]
+      },
+      {
+        "group": "Security & MCP",
+        "pages": [
+          "security/compliance-and-nda",
+          "mcp/connecting-agents"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/trulyagentic"
+    }
+  }
+}

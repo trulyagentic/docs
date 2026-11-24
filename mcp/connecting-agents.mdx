@@ -1,0 +1,57 @@
+---
+title: "Connecting AI Agents via MCP"
+description: "Connect Claude Code, Cursor, VS Code, or Windsurf directly to Truly Agentic documentation over Mintlify MCP."
+---
+
+Once hosted on Mintlify, these documentation pages expose a built-in **Model Context Protocol (MCP)** endpoint and machine-readable markdown views (`Copy page`, `Open in Claude`, `Connect via MCP`) configured in `docs.json`.
+
+Engineering, platform, and security teams can attach this documentation server inside their local coding agent so IDE assistants cite accurate `GovernanceGateway`, `PolicyEngine`, `PostgresAuditLedger`, and Terraform BYOC patterns directly.
+
+## Remote MCP Endpoint
+
+Point any MCP-compatible client at the hosted Mintlify MCP URL:
+
+```text
+https://docs.trulyagentic.io/mcp
+```
+
+## Client Setup Examples
+
+<CodeGroup>
+
+```bash Claude Code
+claude mcp add --transport http truly-agentic-docs https://docs.trulyagentic.io/mcp
+```
+
+```json Cursor (.cursor/mcp.json)
+{
+  "mcpServers": {
+    "truly-agentic-docs": {
+      "url": "https://docs.trulyagentic.io/mcp"
+    }
+  }
+}
+```
+
+```json VS Code (.vscode/mcp.json)
+{
+  "servers": {
+    "truly-agentic-docs": {
+      "type": "http",
+      "url": "https://docs.trulyagentic.io/mcp"
+    }
+  }
+}
+```
+
+</CodeGroup>
+
+## Useful Prompts Once Connected
+
+- `"How does GovernanceGateway enforce Control 5 when PostgreSQL goes offline?"`
+- `"Show the AWS vs GCP IAM write-only WORM storage permissions in the BYOC Terraform modules."`
+- `"How do I pin MCP tool manifests against SHA-256 rug-pull drift?"`
+
+<Tip>
+  Need machine-readable context from the main marketing site too? Inspect [`https://trulyagentic.io/llms.txt`](https://trulyagentic.io/llms.txt).
+</Tip>

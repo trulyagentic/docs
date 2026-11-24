@@ -1,0 +1,9 @@
+<svg width="196" height="28" viewBox="0 0 196 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Truly Agentic Docs</title>
+  <g transform="translate(2 2) scale(0.4)">
+    <path d="M38 5.46L55.48 15.56A5 5 0 0 1 57.98 19.89L57.98 44.11A5 5 0 0 1 55.48 48.44L34.5 60.56A5 5 0 0 1 29.5 60.56L8.52 48.44A5 5 0 0 1 6.02 44.11L6.02 40L14 40L14 32L22 32L22 24L30 24L30 16L38 16Z" fill="#0F172A"/>
+    <path d="M32.05 5.46A0.9 0.9 0 0 1 32.95 5.46L35.86 7.14A0.9 0.9 0 0 1 36.31 7.92L36.31 11.28A0.9 0.9 0 0 1 35.86 12.06L32.95 13.74A0.9 0.9 0 0 1 32.05 13.74L29.14 12.06A0.9 0.9 0 0 1 28.69 11.28L28.69 7.92A0.9 0.9 0 0 1 29.14 7.14Z" fill="#2563EB"/>
+  </g>
+  <text x="34" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="600" fill="#0F172A">Truly Agentic</text>
+  <text x="150" y="19" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="500" fill="#64748B">Docs</text>
+</svg>

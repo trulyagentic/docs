@@ -1,0 +1,37 @@
+---
+title: "Compliance Posture & NDA Package"
+description: "Pre-SOC 2 transparency, CSA CAIQ-Lite, UAE PDPL, Dubai DESC ISR v3, and requesting the mutual NDA security package."
+---
+
+## Explicit Certification Disclosure
+
+Truly Agentic is **not currently SOC 2 Type II certified or ISO/IEC 27001:2022 certified**. Technical controls in `@trulyagentic/governance-kit` and our BYOC Terraform templates are engineered ahead of formal audits and mapped transparently to enterprise assurance criteria so InfoSec and Risk teams can inspect the actual code, SQL triggers, and IAM policies directly under Mutual NDA.
+
+## Cross-Framework Mapping
+
+| Control / Mechanism | Source Reference | SOC 2 TSC | ISO 27001:2022 | OWASP Agentic AI | UAE / Regional |
+| --- | --- | --- | --- | --- | --- |
+| **BYOC Private VPC & Customer KMS** | `deploy/terraform/aws/`, `gcp/` | CC6.1, CC6.6, C1.2 | A.8.20, A.8.24 | ASI03 | UAE PDPL Art. 22, DESC ISR IAM/Crypto, IA-NESA M2/M5 |
+| **Workload Service Accounts** | `src/registry.ts` | CC6.2, CC6.3 | A.5.15, A.8.2 | ASI03 | DESC ISR Identity Mgmt, IA-NESA T2 |
+| **Read / Propose / Write Separation** | `src/policy-engine.ts` | CC6.1, CC8.1 | A.5.15, A.8.28 | ASI02, ASI05 | DESC ISR Segregation of Duties |
+| **Named Human Slack Approvals + Idempotency** | `src/approval-gate.ts`, `src/slack-bot.ts` | CC7.2, CC8.1 | A.8.15, A.8.32 | ASI02, ASI03 | DESC ISR Approval Accountability |
+| **Fail-Closed SHA-256 Ledger + WORM Sink** | `src/audit-ledger.ts`, `001_audit_ledger.sql` | CC7.1, CC7.2, A1.2 | A.8.15 | ASI06 | UAE PDPL Accountability, DESC ISR Audit Logging |
+| **MCP Manifest Pinning & Payload Scanner** | `src/mcp-scanner.ts` | CC6.8, CC7.1 | A.8.7, A.8.28 | ASI01, ASI04 | DESC ISR Malware / Injection Controls |
+| **Lease Kill Switch & Budget Caps** | `src/registry.ts`, `src/gateway.ts` | CC7.3, A1.2 | A.5.24, A.8.6 | ASI02 | IA-NESA Incident Containment |
+
+## Public Trust Center & Security Package
+
+<CardGroup cols={2}>
+  <Card title="Public Trust Center" icon="shield-check" href="https://trust.trulyagentic.io">
+    Browse CSA CAIQ-Lite (BYOC), OWASP Agentic AI (2026), and MVSP readiness assessments or download compliance PDFs.
+  </Card>
+  <Card title="Request NDA Security Package" icon="file-signature" href="https://trulyagentic.io/trust#security-package">
+    Request custom BYOC data-flow diagrams, pre-SOC 2 matrix, IAM review guide, baseline Mutual NDA, Pilot Agreement, and UAE PDPL/GDPR DPA.
+  </Card>
+</CardGroup>
+
+<Warning>
+  **Mandatory Written Authorization (Schedule B):** Before any active security test runs in a customer sandbox, written authorization under Schedule B must be executed in compliance with UAE Federal Decree-Law No. 34 of 2021 and applicable computer misuse laws.
+</Warning>
+
+For direct InfoSec inquiries or coordinated vulnerability reports (`https://trulyagentic.io/.well-known/security.txt`), email [security@trulyagentic.io](mailto:security@trulyagentic.io).

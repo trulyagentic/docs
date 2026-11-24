@@ -1,0 +1,59 @@
+---
+title: "Quickstart"
+description: "Run the TypeScript test suite and live OWASP ASI01–ASI06 attack-block demonstration locally."
+---
+
+Every deterministic control in Truly Agentic's BYOC architecture can be inspected and executed locally in under five minutes using [`@trulyagentic/governance-kit`](https://github.com/trulyagentic/truly-agentic-governance-kit) (`v0.1.0`, Apache-2.0).
+
+## Prerequisites
+
+- **Node.js `>= 22.0.0`**
+- **pnpm** package manager
+
+## Run Tests and Attack-Block Scenarios
+
+<Steps>
+  <Step title="Clone the public Governance Kit">
+    ```bash
+    git clone https://github.com/trulyagentic/truly-agentic-governance-kit.git
+    cd truly-agentic-governance-kit
+    ```
+  </Step>
+  <Step title="Install dependencies and verify TypeScript types">
+    ```bash
+    pnpm install
+    pnpm run typecheck
+    ```
+  </Step>
+  <Step title="Run the Vitest unit suite">
+    ```bash
+    pnpm test
+    ```
+    All **14 Vitest tests** validate identity rejection, Agency Level (`L1`–`L5`) enforcement, MCP rug-pull SHA-256 detection, Slack HMAC signature checking, idempotency conflict handling, and fail-closed audit abort behavior.
+  </Step>
+  <Step title="Run the live 6-scenario attack-block demo">
+    ```bash
+    pnpm run demo:attack
+    ```
+  </Step>
+</Steps>
+
+## What `pnpm run demo:attack` Verifies
+
+The self-contained harness (`src/demo-attack.ts`) runs strictly on synthetic fixtures and validates six failure and attack paths:
+
+```text
+$ tsx src/demo-attack.ts
+[PASS] 1. Clean read executed inside L1/L3 boundary.
+[PASS] 2. ASI04 MCP tool poisoning & SHA-256 rug-pull drift blocked fail-closed.
+[PASS] 3. ASI01 indirect prompt injection inside synthetic invoice blocked.
+[PASS] 4. Control 3 Slack approval + idempotent duplicate-click protection verified.
+[PASS] 5. Control 5 fail-closed abort enforced when audit ledger went offline.
+[PASS] 6. Kill switch halted execution & hash-chained ledger verified (10 entries).
+```
+
+## Next Steps
+
+- Deploy PostgreSQL 16 + Portkey OSS locally via [Docker Compose](/deploy/docker-compose).
+- Inspect [AWS & GCP Terraform Starters](/deploy/terraform-aws-gcp) for customer-owned cloud isolation.
+- Review [OWASP Agentic AI Controls](/controls/owasp-agentic-ai) to see the underlying scanner rules.
