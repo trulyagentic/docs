@@ -1,0 +1,48 @@
+---
+title: "OWASP CI Policy Pack (ASI01–ASI10)"
+description: "15 deterministic zero-LLM static rules, SARIF 2.1.0 CI gates, Portkey/Invariant baselines, and UAE PDPL / DESC ISR v3 crosswalk."
+---
+
+[`@trulyagentic/owasp-agentic-policy-pack`](https://github.com/trulyagentic/owasp-agentic-policy-pack) (`v0.1.0`, Apache-2.0) extends runtime gateway enforcement into pre-merge CI/CD pipelines with **15 deterministic static rules** mapped across **OWASP Top 10 for Agentic Applications (2026) `ASI01`–`ASI10`**.
+
+<Note>
+  **Zero-LLM Static Determinism:** Every rule executes locally with regex/AST-level checks at zero API cost and exports **SARIF 2.1.0** for native GitHub Code Scanning pull-request annotations.
+</Note>
+
+## CLI Quickstart
+
+```bash
+git clone https://github.com/trulyagentic/owasp-agentic-policy-pack.git
+cd owasp-agentic-policy-pack
+pnpm install
+pnpm test
+```
+
+Run the auditor against hardened vs. vulnerable synthetic fixtures or any repository directory:
+
+```bash
+# Scan a workspace directory (human-readable Markdown summary)
+npx owasp-agentic-audit scan ./path/to/repo --format md
+
+# Export SARIF 2.1.0 for GitHub Code Scanning
+npx owasp-agentic-audit scan . --format sarif --out owasp-agentic.sarif
+```
+
+## Included Policy Baselines
+
+- **Static Scanner (`src/rules.ts`, `src/scanner.ts`):** `15` rules spanning indirect prompt injection strings, unpinned MCP tool descriptors, wildcard IAM/tool scopes, plaintext credential leaks, missing human-approval hooks on write tools, missing ledger/abort failsafes, and unbounded retry loops.
+- **Portkey OSS Zero-Retention Policy (`policies/portkey/byoc-zero-retention.policy.json`):** Reference gateway routing enforcing customer VPC model endpoints, zero-training metadata headers, and hard spend caps.
+- **Invariant Guardrails Baseline (`policies/invariant/owasp-agentic.invariant.json`):** Declarative proxy guardrails catching cross-tool shadowing and exfiltration directives before tool dispatch.
+- **UAE & Global Compliance Crosswalk (`compliance/uae-pdpl-desc-isr-map.json`):** Explicit control mapping across **OWASP `ASI01`–`ASI10`**, **SOC 2 Trust Services Criteria**, **UAE PDPL (Federal Decree-Law No. 45/2021)**, and **Dubai DESC ISR v3**.
+
+## GitHub Actions SARIF Gate
+
+```yaml
+- name: Run OWASP Agentic Static Audit
+  run: npx --yes owasp-agentic-audit scan . --format sarif --out agentic-audit.sarif
+
+- name: Upload SARIF to GitHub Code Scanning
+  uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: agentic-audit.sarif
+```
