@@ -27,6 +27,10 @@
         "href": "https://github.com/trulyagentic/owasp-agentic-policy-pack"
       },
       {
+        "label": "Shadow Gate",
+        "href": "https://github.com/trulyagentic/shadow-mode-gate"
+      },
+      {
         "label": "Security",
         "href": "mailto:security@trulyagentic.io"
       }
@@ -70,6 +74,7 @@
           "controls/overview",
           "controls/owasp-agentic-ai",
           "controls/ci-policy-pack",
+          "controls/shadow-mode-gate",
           "controls/fail-closed-ledger",
           "controls/slack-approvals"
         ]

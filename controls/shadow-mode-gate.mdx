@@ -1,0 +1,32 @@
+---
+title: "Shadow-Mode Promotion Gate"
+description: "Staged Read-Only -> Shadow Dry-Run -> Slack/Teams HMAC named-approver middleware and empirical promotion evaluator for LangGraph and MCP agents."
+---
+
+[`@trulyagentic/shadow-mode-gate`](https://github.com/trulyagentic/shadow-mode-gate) (`v0.1.0`, Apache-2.0) removes Day-1 ERP, CRM, and cloud write liability by forcing agentic workflows through measurable, non-mutating promotion stages before live execution is unlocked.
+
+<Note>
+  **Synthetic Fixture Disclosure:** All bundled scenarios, accuracy reports, and `demo:pilot` NetSuite invoice runs use strictly synthetic local fixtures and in-memory/file test harnesses—never customer production credentials or tenant data.
+</Note>
+
+## Three-Stage Rollout Progression
+
+1. **Stage 1 — `READ_ONLY_OBSERVE` (Weeks 1–2):**
+   - Permits `read` tool invocations only; any `write` or `propose` tool call is blocked fail-closed with zero downstream side effects while engineers calibrate context and tool schemas.
+2. **Stage 2 — `SHADOW_DRY_RUN` (Weeks 3–4):**
+   - Executes read inputs and runs agent planning, then intercepts every `write` tool call before touching the downstream system.
+   - Records exact canonical arguments, confidence, rationale, and estimated financial impact to a **SHA-256 hash-chained audit log** (`ShadowRecorder`) while holding downstream mutations at **`0`**.
+3. **Stage 3 — `HUMAN_APPROVED_EXECUTION` (Level 3+):**
+   - Unlocked only after `evaluateShadowAccuracy` verifies `>= 98%` exact argument alignment against human baselines (`N >= 20` or scoped sample), `<= 1%` false-positive writes, and bounded financial delta.
+   - Every live mutation still pauses for a cryptographic **Slack or Microsoft Teams HMAC-SHA256 signature** tied to a named individual identity (`usr_*` or `aad_*`, blocking generic aliases such as `ops` or `bot`) and single-use `idempotencyKey` replay protection.
+
+## Local Synthetic Pilot Quickstart
+
+```bash
+git clone https://github.com/trulyagentic/shadow-mode-gate.git
+cd shadow-mode-gate
+pnpm install
+pnpm run typecheck && pnpm test && pnpm run demo:pilot
+```
+
+The bundled `src/demo-pilot.ts` fixture walks a synthetic NetSuite AP invoice triage workflow across all three stages (`20/20` shadow proposals recorded with `0` downstream mutations, single HMAC-approved write by `usr_controller_01`, duplicate-click replay block, and full SHA-256 hash-chain verification).
